@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>realonegibby | Oficjalne Linki & Harmonogram</title>
+    <title>realonegibby | Oficjalne Linki &amp; Harmonogram</title>
     <meta name="description" content="Oficjalny hub streamera realonegibby. Twitch, TikTok, YouTube, Instagram oraz harmonogram streamów.">
 
     <!-- Google Fonts: Space Grotesk, Inter oraz JetBrains Mono -->
@@ -45,7 +45,7 @@
         body {
             background-color: #080808;
             color: #fafafa;
-            background-image: 
+            background-image:
                 radial-gradient(circle at 50% 0%, rgba(255, 102, 0, 0.18) 0%, transparent 52%),
                 radial-gradient(circle at 50% 95%, rgba(255, 102, 0, 0.10) 0%, transparent 45%),
                 linear-gradient(to right, rgba(255, 102, 0, 0.03) 1px, transparent 1px),
@@ -112,6 +112,22 @@
                 inset 0 0 32px rgba(255, 102, 0, 0.18);
         }
 
+        /* Wzmocniona poświata dla kafelka i przycisku Twitcha podczas transmisji LIVE */
+        .live-card-boost {
+            border-color: #ff8533 !important;
+            background: linear-gradient(155deg, rgba(255, 102, 0, 0.22) 0%, #16110d 55%, rgba(255, 102, 0, 0.14) 100%) !important;
+            box-shadow:
+                0 0 30px 2px rgba(255, 102, 0, 0.78),
+                0 0 58px -2px rgba(255, 102, 0, 0.48),
+                inset 0 0 30px rgba(255, 102, 0, 0.22) !important;
+        }
+
+        .live-cta-boost {
+            box-shadow:
+                0 0 32px 2px rgba(255, 102, 0, 0.85),
+                0 0 0 2px rgba(255, 255, 255, 0.45) !important;
+        }
+
         /* Stała neonowa poświata dla pojedynczych kafelków dni w harmonogramie */
         .schedule-item {
             background: linear-gradient(145deg, rgba(255, 102, 0, 0.09) 0%, rgba(16, 16, 16, 0.92) 100%);
@@ -165,12 +181,13 @@
          ===================================================================== -->
     <script>
         const CONFIG = {
+            channelName: "realonegibby",
             twitchUrl: "https://www.twitch.tv/realonegibby",
             tiktokUrl: "https://www.tiktok.com/@realonegibby1?_r=1&_t=ZN-9CEQtz9zYqk",
             youtubeUrl: "https://youtube.com/@realoonegibby?si=SR8i1OEIHUykCKkS",
             instagramUrl: "https://www.instagram.com/realone.gibby/",
             avatarUrl: "https://unavatar.io/twitch/realonegibby",
-            defaultIsLive: true
+            pollIntervalMs: 60000
         };
     </script>
 
@@ -181,14 +198,14 @@
             <span>realonegibby // HUB</span>
         </div>
 
-        <!-- Interaktywny przełącznik trybu podglądu -->
+        <!-- Interaktywny przełącznik trybu podglądu: AUTO -> LIVE -> OFFLINE -->
         <button id="statusToggleBtn" type="button"
             class="group flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-cardDark border border-accent/55 hover:border-accentLight text-xs font-mono text-zinc-300 transition-all cursor-pointer shadow-[0_0_16px_-2px_rgba(255,102,0,0.35)]"
-            title="Przełącz symulację statusu LIVE / OFFLINE">
+            title="Przełącz tryb podglądu: AUTO / LIVE / OFFLINE">
             <span class="text-zinc-500 hidden sm:inline">Podgląd:</span>
-            <span id="toggleStateText" class="font-bold text-accent">TRYB LIVE</span>
+            <span id="toggleStateText" class="font-bold text-accent">AUTO</span>
             <span class="relative inline-flex h-4 w-7 items-center rounded-full bg-zinc-800 p-0.5 transition-colors">
-                <span id="toggleKnob" class="h-3 w-3 rounded-full bg-accent transition-transform translate-x-3"></span>
+                <span id="toggleKnob" class="h-3 w-3 rounded-full bg-zinc-500 transition-transform translate-x-0"></span>
             </span>
         </button>
     </header>
@@ -223,9 +240,9 @@
 
             <!-- Dynamiczny status LIVE / OFFLINE -->
             <div class="flex justify-center mb-3">
-                <span id="liveBadge" class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-accent/15 border border-accent/40 text-accent font-mono text-xs font-bold tracking-wider uppercase">
-                    <span id="liveDot" class="w-2.5 h-2.5 rounded-full bg-accent animate-ping"></span>
-                    <span id="liveBadgeText">LIVE NA TWITCHU</span>
+                <span id="liveBadge" class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-zinc-900 border border-borderDark text-zinc-400 font-mono text-xs font-bold tracking-wider uppercase">
+                    <span id="liveDot" class="w-2.5 h-2.5 rounded-full bg-zinc-500"></span>
+                    <span id="liveBadgeText">OFFLINE - SPRAWDŹ HARMONOGRAM</span>
                 </span>
             </div>
 
@@ -254,14 +271,14 @@
              2. WSZYSTKIE SOCIALE (BEZPOŚREDNIE KLIKALNE LINKI)
              ================================================================= -->
         <section class="reveal delay-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <!-- Twitch (Wyróżniony pomarańczowy kafelek) -->
+            <!-- Twitch -->
             <a id="linkTwitch" href="https://www.twitch.tv/realonegibby" target="_blank" rel="noopener noreferrer"
                 class="bento-card rounded-2xl p-5 flex flex-col justify-between group">
                 <div class="flex items-center justify-between mb-4">
                     <div class="w-11 h-11 rounded-xl bg-accent text-bgDark flex items-center justify-center shadow-neon">
                         <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714Z"/></svg>
                     </div>
-                    <span class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-accent/20 text-accent font-semibold">STREAM</span>
+                    <span id="twitchCardTag" class="text-[11px] font-mono px-2 py-0.5 rounded-md bg-accent/20 text-accent font-semibold">TWITCH</span>
                 </div>
                 <div>
                     <h2 class="font-display font-bold text-lg text-white group-hover:text-accent transition-colors flex items-center gap-1.5">
@@ -309,7 +326,7 @@
             </a>
 
             <!-- Instagram -->
-            <a id="linkInstagram" href="https://www.instagram.com/realone.gibby?cnvx=MWJwbWZ5dHR1Z3Zoag==" target="_blank" rel="noopener noreferrer"
+            <a id="linkInstagram" href="https://www.instagram.com/realone.gibby/" target="_blank" rel="noopener noreferrer"
                 class="bento-card rounded-2xl p-5 flex flex-col justify-between group">
                 <div class="flex items-center justify-between mb-4">
                     <div class="w-11 h-11 rounded-xl bg-zinc-900/90 border border-accent/45 group-hover:border-accent text-accent flex items-center justify-center shadow-[0_0_15px_-3px_rgba(255,102,0,0.4)] transition-colors">
@@ -331,7 +348,6 @@
              3. HARMONOGRAM STREAMÓW (PEŁNA SZEROKOŚĆ)
              ================================================================= -->
         <section class="reveal delay-2">
-            <!-- Harmonogram Streamów (Środa 18:00, Piątek/Sobota/Niedziela 19:00) -->
             <div class="bento-card rounded-3xl p-6 sm:p-8">
                 <div class="flex items-center justify-between mb-6">
                     <div class="flex items-center gap-2.5">
@@ -414,41 +430,118 @@
             document.getElementById('linkInstagram').href = CONFIG.instagramUrl;
             document.getElementById('channelAvatarImg').src = CONFIG.avatarUrl;
 
-            // 2. Przełącznik trybu LIVE / OFFLINE
-            let isLive = CONFIG.defaultIsLive;
+            // 2. Status LIVE / OFFLINE + tryb podglądu (null = AUTO, true = LIVE, false = OFFLINE)
+            let overrideMode = null;
+            let detectedIsLive = false;
+
             const statusToggleBtn = document.getElementById('statusToggleBtn');
             const toggleStateText = document.getElementById('toggleStateText');
             const toggleKnob = document.getElementById('toggleKnob');
             const liveBadge = document.getElementById('liveBadge');
             const liveDot = document.getElementById('liveDot');
             const liveBadgeText = document.getElementById('liveBadgeText');
+            const heroTwitchBtn = document.getElementById('heroTwitchBtn');
+            const linkTwitch = document.getElementById('linkTwitch');
+            const twitchCardTag = document.getElementById('twitchCardTag');
 
-            function updateLiveUI() {
-                if (isLive) {
+            function getEffectiveLiveState() {
+                return overrideMode === null ? detectedIsLive : overrideMode;
+            }
+
+            function updateToggleButtonUI() {
+                if (overrideMode === null) {
+                    toggleStateText.textContent = 'AUTO';
+                    toggleStateText.className = 'font-bold text-zinc-300';
+                    toggleKnob.className = 'h-3 w-3 rounded-full bg-zinc-400 transition-transform translate-x-0';
+                } else if (overrideMode === true) {
                     toggleStateText.textContent = 'TRYB LIVE';
                     toggleStateText.className = 'font-bold text-accent';
-                    toggleKnob.classList.add('translate-x-3', 'bg-accent');
-                    toggleKnob.classList.remove('translate-x-0', 'bg-zinc-500');
-
-                    liveBadge.className = 'inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-accent/15 border border-accent/40 text-accent font-mono text-xs font-bold tracking-wider uppercase';
-                    liveDot.className = 'w-2.5 h-2.5 rounded-full bg-accent animate-ping';
-                    liveBadgeText.textContent = 'LIVE NA TWITCHU';
+                    toggleKnob.className = 'h-3 w-3 rounded-full bg-accent transition-transform translate-x-3';
                 } else {
                     toggleStateText.textContent = 'OFFLINE';
                     toggleStateText.className = 'font-bold text-zinc-400';
-                    toggleKnob.classList.remove('translate-x-3', 'bg-accent');
-                    toggleKnob.classList.add('translate-x-0', 'bg-zinc-500');
-
-                    liveBadge.className = 'inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-zinc-900 border border-borderDark text-zinc-400 font-mono text-xs font-bold tracking-wider uppercase';
-                    liveDot.className = 'w-2.5 h-2.5 rounded-full bg-zinc-500';
-                    liveBadgeText.textContent = 'OFFLINE - SPRAWDŹ HARMONOGRAM';
+                    toggleKnob.className = 'h-3 w-3 rounded-full bg-zinc-500 transition-transform translate-x-0';
                 }
             }
 
+            function updateLiveUI() {
+                const activeLive = getEffectiveLiveState();
+                updateToggleButtonUI();
+
+                if (activeLive) {
+                    liveBadge.className = 'inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-accent/20 border border-accent text-accentLight font-mono text-xs font-bold tracking-wider uppercase shadow-[0_0_20px_rgba(255,102,0,0.55)]';
+                    liveDot.className = 'w-2.5 h-2.5 rounded-full bg-accent animate-ping';
+                    liveBadgeText.textContent = 'LIVE NA TWITCHU';
+
+                    heroTwitchBtn.classList.add('live-cta-boost');
+                    linkTwitch.classList.add('live-card-boost');
+                    twitchCardTag.textContent = 'LIVE';
+                    twitchCardTag.className = 'text-[11px] font-mono px-2 py-0.5 rounded-md bg-accent text-bgDark font-bold animate-pulse';
+                } else {
+                    liveBadge.className = 'inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-zinc-900 border border-borderDark text-zinc-400 font-mono text-xs font-bold tracking-wider uppercase';
+                    liveDot.className = 'w-2.5 h-2.5 rounded-full bg-zinc-500';
+                    liveBadgeText.textContent = 'OFFLINE - SPRAWDŹ HARMONOGRAM';
+
+                    heroTwitchBtn.classList.remove('live-cta-boost');
+                    linkTwitch.classList.remove('live-card-boost');
+                    twitchCardTag.textContent = 'TWITCH';
+                    twitchCardTag.className = 'text-[11px] font-mono px-2 py-0.5 rounded-md bg-accent/20 text-accent font-semibold';
+                }
+            }
+
+            async function checkTwitchLiveStatus() {
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 5000);
+
+                try {
+                    const res = await fetch(`https://decapi.me/twitch/uptime/${encodeURIComponent(CONFIG.channelName)}`, {
+                        signal: controller.signal,
+                        cache: 'no-store'
+                    });
+                    clearTimeout(timeoutId);
+
+                    if (!res.ok) {
+                        return false;
+                    }
+
+                    const bodyText = (await res.text()).trim().toLowerCase();
+                    const looksLikeErrorOrOffline =
+                        !bodyText ||
+                        bodyText.includes('offline') ||
+                        bodyText.includes('not found') ||
+                        bodyText.includes('error') ||
+                        bodyText.includes('rate limit') ||
+                        bodyText.includes('unavailable') ||
+                        bodyText.includes('forbidden');
+
+                    if (looksLikeErrorOrOffline) {
+                        return false;
+                    }
+
+                    return /\d/.test(bodyText);
+                } catch (_) {
+                    clearTimeout(timeoutId);
+                    return false;
+                }
+            }
+
+            async function refreshStatus() {
+                detectedIsLive = await checkTwitchLiveStatus();
+                updateLiveUI();
+            }
+
             updateLiveUI();
+            refreshStatus();
+            setInterval(refreshStatus, CONFIG.pollIntervalMs);
 
             statusToggleBtn.addEventListener('click', () => {
-                isLive = !isLive;
+                if (overrideMode === null) {
+                    overrideMode = true;
+                } else if (overrideMode === true) {
+                    overrideMode = false;
+                } else {
+                    overrideMode = null;
+                }
                 updateLiveUI();
             });
 
